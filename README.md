@@ -131,3 +131,9 @@ These results describe the observed development runs, not a guarantee of API ava
 Python · REST APIs · JSON · SQLite · SQL · ETL · Adapter-style mapping · Composite primary keys · UPSERT · Exponential backoff · Exception handling · Mock testing · Data integrity · Technical documentation
 
 **Project maturity:** Engineering prototype / portfolio project, not a production-ready scientific data platform. Publication metadata is sourced from Europe PMC; this project is not affiliated with or endorsed by Europe PMC.
+
+## Postman API Testing
+
+Import [VERITAS Postman Collection](postman/VERITAS.postman_collection.json) into Postman to run four API smoke tests covering HTTP status, response time, record count and source-record uniqueness.
+
+These live tests depend on external API availability.

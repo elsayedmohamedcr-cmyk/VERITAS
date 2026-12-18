@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "VERITAS - Scientific Integration Hub",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Live API smoke tests for the VERITAS scientific ETL prototype. Requests five cancer-related publication records from Europe PMC. The count and latency thresholds are demonstration test expectations, not an API availability guarantee. Uniqueness refers to source record identifiers, not distinct scientific works."
+  },
+  "item": [
+    {
+      "name": "Europe PMC — Search publications (5 records)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Test 1: HTTP Status",
+              "pm.test(\"Status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Response Time",
+              "pm.test(\"Response time is acceptable\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(5000);",
+              "});",
+              "",
+              "// Test 3: Data Validation",
+              "pm.test(\"Exactly 5 articles returned\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.resultList.result.length).to.equal(5);",
+              "});",
+              "// Test 4: Data Uniqueness",
+              "pm.test(\"All 5 articles are unique\", function () {",
+              "    const data = pm.response.json();",
+              "    const ids = data.resultList.result.map(",
+              "        article => article.source + \":\" + article.id",
+              "    );",
+              "    const uniqueIds = new Set(ids);",
+              "    pm.expect(uniqueIds.size).to.equal(5);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=cancer&format=json&pageSize=5",
+          "protocol": "https",
+          "host": [
+            "www",
+            "ebi",
+            "ac",
+            "uk"
+          ],
+          "path": [
+            "europepmc",
+            "webservices",
+            "rest",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "cancer"
+            },
+            {
+              "key": "format",
+              "value": "json"
+            },
+            {
+              "key": "pageSize",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
